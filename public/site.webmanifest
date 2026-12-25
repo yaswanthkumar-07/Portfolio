@@ -1,0 +1,21 @@
+{
+  "name": "YK / ORBIT — Yaswanth Kumar Kolla",
+  "short_name": "YK / ORBIT",
+  "description": "Portfolio of Yaswanth Kumar Kolla — Software Developer specializing in Backend Development, Cloud Computing, and Full Stack Engineering.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#5C080E",
+  "theme_color": "#790B13",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

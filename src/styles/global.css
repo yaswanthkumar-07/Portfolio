@@ -1,0 +1,270 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--burgundy-deep);
+    color: var(--cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: radial-gradient(
+      ellipse 110% 95% at 18% 50%,
+      var(--burgundy-elevated) 0%,
+      var(--burgundy-royal) 42%,
+      var(--burgundy-deep) 78%,
+      var(--burgundy-void) 100%
+    );
+    background-attachment: fixed;
+    color: var(--cream);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--gold);
+    color: var(--burgundy-abyss);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 3px;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-orbit {
+  font-family: var(--font-orbit);
+}
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+.hanging-quote {
+  hanging-punctuation: first last;
+}
+
+/* Subtle organic grain overlay (zero runtime JS cost) */
+.yk-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.042;
+  background-image: radial-gradient(rgba(255, 240, 220, 0.7) 0.55px, transparent 0.55px);
+  background-size: 3px 3px;
+}
+
+/* Editorial Rule Lines */
+.yk-rule {
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-soft), var(--cream-hairline) 45%, transparent 100%);
+}
+.yk-rule-center {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-soft) 50%, transparent);
+}
+
+/* Precision Gold Button & Cream Links */
+.yk-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  white-space: nowrap;
+  padding: 0.8rem 1.35rem;
+  background-color: var(--gold);
+  color: var(--burgundy-abyss);
+  border: 1px solid var(--gold-bright);
+  font-family: var(--font-orbit);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: transform var(--dur-hover) var(--ease-orbit),
+    background-color var(--dur-immediate) ease,
+    box-shadow var(--dur-hover) var(--ease-orbit);
+}
+.yk-btn-primary:hover {
+  background-color: var(--gold-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(197, 160, 89, 0.25);
+}
+
+.yk-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  padding: 0.78rem 1.25rem;
+  background-color: rgba(52, 3, 7, 0.38);
+  color: var(--cream);
+  border: 1px solid var(--gold-hairline);
+  font-family: var(--font-orbit);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: border-color var(--dur-immediate) ease,
+    background-color var(--dur-immediate) ease,
+    color var(--dur-immediate) ease,
+    transform var(--dur-hover) var(--ease-orbit);
+}
+.yk-btn-ghost:hover {
+  border-color: var(--gold);
+  background-color: rgba(197, 160, 89, 0.12);
+  color: var(--gold-bright);
+  transform: translateY(-1px);
+}
+
+/* Custom Editorial Panel (sharp architectural corners, intentional restraint) */
+.yk-panel {
+  position: relative;
+  background: linear-gradient(155deg, rgba(146, 16, 25, 0.48), rgba(67, 5, 10, 0.68));
+  border: 1px solid var(--cream-hairline);
+  box-shadow: var(--shadow-tint-sm);
+}
+.yk-panel-gold {
+  position: relative;
+  background: linear-gradient(155deg, rgba(146, 16, 25, 0.55), rgba(52, 3, 7, 0.76));
+  border: 1px solid var(--gold-hairline);
+  box-shadow: var(--shadow-tint-md);
+}
+
+/* Gold sweep sheen effect for achievements and boarding pass */
+.yk-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.yk-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(223, 193, 130, 0.16),
+    rgba(255, 240, 220, 0.08),
+    transparent
+  );
+  transition: transform 820ms var(--ease-orbit);
+  pointer-events: none;
+}
+.yk-sweep:hover::after {
+  transform: translateX(130%) skewX(-18deg);
+}
+
+/* Typewriter Cursor */
+@keyframes yk-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.yk-cursor {
+  display: inline-block;
+  width: 2.5px;
+  height: 1.05em;
+  margin-left: 5px;
+  vertical-align: -0.16em;
+  background-color: var(--gold);
+  box-shadow: 0 0 10px rgba(197, 160, 89, 0.55);
+  animation: yk-blink 980ms steps(1) infinite;
+}
+
+/* Subtle SVG data-flow pulse for Engineering X-Ray */
+@keyframes yk-dash-flow {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+.yk-flow-line {
+  stroke-dasharray: 6 6;
+  animation: yk-dash-flow 1.4s linear infinite;
+}
+
+/* Waveform bars for JARVIS voice state */
+@keyframes yk-wave {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+.yk-wave-bar {
+  transform-origin: center;
+  animation: yk-wave 780ms var(--ease-orbit) infinite;
+}
+
+/* Subtle custom scrollbars matching burgundy palette */
+.yk-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(197, 160, 89, 0.36) rgba(52, 3, 7, 0.25);
+}
+.yk-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.yk-scroll::-webkit-scrollbar-track {
+  background: rgba(52, 3, 7, 0.25);
+}
+.yk-scroll::-webkit-scrollbar-thumb {
+  background: rgba(197, 160, 89, 0.36);
+}
+.yk-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* Boarding pass perforation edge */
+.yk-perforation {
+  background-image: radial-gradient(circle at 0 50%, var(--burgundy-royal) 8px, transparent 8.5px),
+    linear-gradient(to bottom, var(--gold-soft) 50%, transparent 50%);
+  background-size: 16px 24px, 1px 10px;
+  background-repeat: repeat-y;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .yk-cursor,
+  .yk-flow-line,
+  .yk-wave-bar {
+    animation: none !important;
+  }
+  .yk-sweep::after {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body.yk-reduced-motion .yk-cursor,
+body.yk-reduced-motion .yk-flow-line,
+body.yk-reduced-motion .yk-wave-bar {
+  animation: none !important;
+}
+body.yk-reduced-motion .yk-sweep::after {
+  display: none;
+}
+
+/* Mobile arc safe padding */
+@media (max-width: 899px) {
+  .yk-mobile-bottom-pad {
+    padding-bottom: calc(var(--mobile-arc-h) + 28px + env(safe-area-inset-bottom, 0px));
+  }
+}

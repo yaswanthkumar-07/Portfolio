@@ -1,0 +1,91 @@
+/* ==========================================================================
+   YK / ORBIT — Centralized Design Tokens
+   Color Philosophy: Royal Retro-Futurism
+   Distribution target: ~70% Burgundy | ~25% Warm Cream | ~5% Antique Gold
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --burgundy-abyss: #340307;
+  --burgundy-void: #43050a;
+  --burgundy-deep: #5c080e;
+  --burgundy-royal: #790b13;
+  --burgundy-mid: #860d16;
+  --burgundy-elevated: #921019;
+  --burgundy-highlight: #a81722;
+
+  --cream: #fff0dc;
+  --cream-soft: rgba(255, 240, 220, 0.84);
+  --cream-muted: rgba(255, 240, 220, 0.64);
+  --cream-dim: rgba(255, 240, 220, 0.42);
+  --cream-hairline: rgba(255, 240, 220, 0.16);
+  --cream-faint: rgba(255, 240, 220, 0.07);
+
+  --gold: #c5a059;
+  --gold-bright: #dfc182;
+  --gold-deep: #967536;
+  --gold-soft: rgba(197, 160, 89, 0.34);
+  --gold-glow: rgba(197, 160, 89, 0.18);
+  --gold-hairline: rgba(197, 160, 89, 0.28);
+
+  /* Surface & Tinted Shadows (hue-matched to burgundy) */
+  --surface-canvas: var(--burgundy-royal);
+  --surface-recessed: rgba(52, 3, 7, 0.62);
+  --surface-panel: rgba(92, 8, 14, 0.72);
+  --surface-raised: rgba(146, 16, 25, 0.56);
+  --shadow-tint-sm: 0 8px 24px rgba(32, 2, 5, 0.34);
+  --shadow-tint-md: 0 18px 48px rgba(26, 2, 4, 0.46);
+  --shadow-tint-lg: 0 28px 80px rgba(20, 1, 3, 0.6);
+
+  /* Typography */
+  --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --font-orbit: 'Orbitron', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(2.5rem, 5.4vw, 5.15rem);
+  --text-monogram: clamp(4.75rem, 8.2vw, 7.25rem);
+  --text-h1: clamp(2.1rem, 4.1vw, 3.6rem);
+  --text-h2: clamp(1.35rem, 2.3vw, 2rem);
+  --text-h3: clamp(1.05rem, 1.5vw, 1.32rem);
+  --text-body: clamp(0.95rem, 1.05vw, 1.05rem);
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --text-micro: 0.6875rem;
+
+  /* 4px Base Spacing Progression */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Signature Motion System */
+  --ease-orbit: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-swift: cubic-bezier(0.2, 0, 0, 1);
+  --dur-immediate: 150ms;
+  --dur-hover: 260ms;
+  --dur-reveal: 520ms;
+  --dur-orbit: 720ms;
+  --dur-section: 680ms;
+
+  /* Layout Metrics */
+  --topbar-h: 64px;
+  --orbit-col-w: clamp(320px, 38.2vw, 500px);
+  --mobile-arc-h: 134px;
+
+  /* Z-Index Architecture */
+  --z-bg: 0;
+  --z-content: 10;
+  --z-orbit: 30;
+  --z-topbar: 40;
+  --z-palette: 60;
+  --z-intro: 80;
+  --z-toast: 90;
+}
